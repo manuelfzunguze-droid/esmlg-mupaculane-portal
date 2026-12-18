@@ -1,0 +1,18 @@
+{
+  "id": "./index.html",
+  "name": "Escola Secundária Maria da Luz Guebuza de Mupaculane",
+  "short_name": "ESMLG",
+  "description": "Portal Escolar da Escola Secundária Maria da Luz Guebuza de Mupaculane.",
+  "lang": "pt-MZ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#173c86",
+  "background_color": "#f1f5fa",
+  "icons": [{ "src": "./icons/esmlg.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Página inicial", "url": "./index.html", "icons": [{ "src": "./icons/esmlg.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Professores e pautas", "url": "./painel.html", "icons": [{ "src": "./icons/esmlg.svg", "sizes": "any", "type": "image/svg+xml" }] }
+  ]
+}
