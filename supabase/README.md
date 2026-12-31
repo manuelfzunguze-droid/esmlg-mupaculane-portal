@@ -35,3 +35,19 @@ O painel permite apagar anos lectivos, turmas, disciplinas, alunos sem conta,
 pedidos online, períodos e atribuições. A base impede a eliminação quando existem
 matrículas, notas ou outras referências dependentes. Professores são desactivados
 ou reactivados; o histórico académico e a conta ficam preservados.
+
+## Acesso dos alunos
+
+Executa `student-portal-migration.sql` no SQL Editor para activar a leitura
+protegida da turma e das notas aprovadas. Depois publica as funções seguras:
+
+```sh
+supabase functions deploy register-student --project-ref zmogodizkowedvxfauht
+supabase functions deploy change-student-password --project-ref zmogodizkowedvxfauht
+```
+
+O administrador regista o aluno com um código, nome e data de nascimento. A
+senha inicial é a data no formato `DDMMAAAA`; no primeiro acesso, o aluno cria
+uma senha pessoal. A conta usa um identificador interno e não envia email. A
+área do aluno mostra a turma activa, as próprias notas e a pauta da turma com
+notas aprovadas.

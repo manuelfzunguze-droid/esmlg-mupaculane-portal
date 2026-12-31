@@ -400,11 +400,13 @@ th {
 
 <section class="pane active" id="students">
   <div class="card">
-    <h2>Registar aluno</h2>
+    <h2>Registar aluno e criar acesso</h2>
+    <p class="subtle">O código identificado abaixo será usado para entrar no portal. A senha inicial é a data de nascimento no formato DDMMAAAA; o aluno terá de a alterar na primeira entrada.</p>
     <form id="studentForm" class="grid">
+      <input type="hidden" name="id">
       <div class="field">
-        <label>Número do aluno</label>
-        <input name="student_number" required maxlength="40">
+        <label>Código de acesso</label>
+        <input name="student_number" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9-]{1,39}" title="Use letras, números ou hífen, sem espaços.">
       </div>
       <div class="field">
         <label>Nome completo</label>
@@ -412,14 +414,14 @@ th {
       </div>
       <div class="field">
         <label>Data de nascimento</label>
-        <input name="birth_date" type="date">
+        <input name="birth_date" type="date" required>
       </div>
       <div class="field">
         <label>Morada</label>
         <input name="address" maxlength="250">
       </div>
       <div>
-        <button class="primary">Guardar aluno</button>
+        <button class="primary" type="submit">Guardar aluno e criar acesso</button>
       </div>
     </form>
   </div>
@@ -433,10 +435,10 @@ th {
       <table>
         <thead>
           <tr>
-            <th>Número</th>
+            <th>Código</th>
             <th>Nome</th>
             <th>Data nascimento</th>
-            <th>Registo</th>
+            <th>Acesso</th>
             <th>Acção</th>
           </tr>
         </thead>
@@ -1118,8 +1120,11 @@ async function loadAll(){
       <td>${esc(x.student_number)}</td>
       <td>${esc(x.full_name||'—')}</td>
       <td>${esc(x.birth_date||'—')}</td>
-      <td>${esc(x.enrollment_date||'—')}</td>
-      <td><button type="button" class="danger" data-delete-table="students" data-delete-id="${esc(x.id)}" data-delete-label="aluno ${esc(x.student_number)}">Apagar</button></td>
+      <td>${x.profile_id?'Criado':'Por criar'}</td>
+      <td><div class="action-buttons">
+        ${x.profile_id?'':`<button type="button" class="secondary" data-student-access="${esc(x.id)}">${x.birth_date?'Criar acesso':'Completar registo'}</button>`}
+        ${x.profile_id?'':`<button type="button" class="danger" data-delete-table="students" data-delete-id="${esc(x.id)}" data-delete-label="aluno ${esc(x.student_number)}">Apagar</button>`}
+      </div></td>
     </tr>
   `).join('')||'<tr><td colspan="5">Sem alunos.</td></tr>';
 
@@ -1351,6 +1356,10 @@ async function loadAll(){
     );
   });
 
+  document.querySelectorAll('[data-student-access]').forEach(button=>{
+    button.onclick=()=>prepareStudentAccess(button.dataset.studentAccess);
+  });
+
   document.querySelectorAll('[data-announcement-edit]').forEach(button=>{
     button.onclick=()=>editAnnouncement(button.dataset.announcementEdit);
   });
@@ -1418,6 +1427,26 @@ function resetAnnouncementForm(){
   form.reset();
   form.elements.id.value='';
   $('announcementSave').textContent='Guardar informação';
+}
+
+function prepareStudentAccess(studentId){
+  const student=cache.students.find(item=>item.id===studentId);
+  if(!student)return;
+  const form=$('studentForm');
+  form.elements.id.value=student.id;
+  form.elements.student_number.value=student.student_number||'';
+  form.elements.full_name.value=student.full_name||'';
+  form.elements.birth_date.value=student.birth_date||'';
+  form.elements.address.value=student.address||'';
+  form.querySelector('button[type="submit"]').textContent='Actualizar registo e criar acesso';
+  form.elements.birth_date.focus();
+}
+
+function resetStudentForm(){
+  const form=$('studentForm');
+  form.reset();
+  form.elements.id.value='';
+  form.querySelector('button[type="submit"]').textContent='Guardar aluno e criar acesso';
 }
 
 function editAnnouncement(id){
@@ -1862,17 +1891,31 @@ $('studentForm').onsubmit=ev=>{
   ev.preventDefault();
   const f=ev.currentTarget;
 
-  formInsert(
-    f,
-    'students',
-    f=>({
-      student_number:val(f,'student_number'),
-      full_name:val(f,'full_name'),
-      birth_date:val(f,'birth_date')||null,
-      address:val(f,'address')||null
-    }),
-    'Aluno guardado.'
-  );
+  const button=f.querySelector('button[type="submit"]');
+  button.disabled=true;
+  (async()=>{
+    try{
+      const payload={
+        student_number:val(f,'student_number'),
+        full_name:val(f,'full_name'),
+        birth_date:val(f,'birth_date'),
+        address:val(f,'address')||null
+      };
+      const studentId=val(f,'id');
+      if(studentId)payload.student_id=studentId;
+      const {data,error}=await db.functions.invoke('register-student',{body:payload});
+      if(error){
+        let detail='';
+        try{detail=(await error.context?.json())?.error||'';}catch{}
+        throw new Error(detail||error.message);
+      }
+      resetStudentForm();
+      await loadAll();
+      msg('appStatus',`Acesso criado para ${data.full_name}. Código: ${data.student_number}. Senha inicial: data de nascimento no formato DDMMAAAA.`);
+    }catch(e){
+      msg('appStatus',e.message||'Não foi possível criar o acesso do aluno.',true);
+    }finally{button.disabled=false;}
+  })();
 };
 
 $('enrollmentForm').onsubmit=ev=>{

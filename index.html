@@ -7,37 +7,20 @@
 <link rel="icon" href="./icons/esmlg.png" type="image/png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#eef2f7;font-family:Arial,sans-serif;color:#18345c;padding:20px;position:relative}
-body::before{content:"";position:fixed;inset:0;background:url("./icons/esmlg.png") center center/min(68vw,68vh) no-repeat;opacity:.6;pointer-events:none;z-index:0}
-.container{position:relative;z-index:1;width:100%;max-width:500px;background:white;padding:30px;border-radius:16px;box-shadow:0 8px 30px #0001;text-align:center}
-.brand{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
-.logo{width:85px;height:85px;object-fit:contain;flex:none}
-h1{font-size:22px;margin:0;line-height:1.25}
-.subtitle{color:#64748b;font-size:14px;margin:18px 0 25px}
-.actions{display:grid;gap:12px}
-.actions button,.submit,.back-button{width:100%;padding:14px;border:0;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer}
-.primary{background:#17477e;color:white}
-.secondary{background:#16844b;color:white}
-.back-button{background:#fff;border:1px solid #cbd5e1;color:#18345c}
-.login-form{display:none;text-align:left;margin-top:20px}
-.login-form.open{display:block}
-label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}
-input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
-.submit{margin-top:20px;background:#17477e;color:white}
-.submit:disabled{opacity:.6;cursor:wait}
-.panel{margin-top:18px;padding:18px;text-align:left;border:1px solid #d7dfeb;border-radius:10px;background:#f8fafc}
-.panel h2{margin:0 0 10px;color:#17477e;font-size:19px}
-.panel p{font-size:14px;line-height:1.5}
-.public-notices{display:grid;gap:10px;margin:14px 0}
-.public-notice{padding:13px;border:1px solid #d7dfeb;border-radius:9px;background:#fff}
-.public-notice h3{margin:0 0 6px;color:#17477e;font-size:16px}
-.public-notice p{margin:7px 0;white-space:pre-wrap}
-.public-meta{font-size:12px;color:#64748b}
-.readonly-note{padding:10px;background:#eaf5ee;border-left:4px solid #16844b;border-radius:5px}
-#message{font-size:14px;margin-top:15px;color:#b42318;min-height:18px}
-footer{font-size:12px;color:#8792a3;margin-top:25px}
-[hidden]{display:none!important}
-@media(max-width:380px){.container{padding:20px}.brand{gap:10px}.logo{width:68px;height:68px}h1{font-size:19px}}
+body{margin:0;min-height:100vh;background:#eef2f7;font-family:Arial,sans-serif;color:#18345c;padding:20px}
+body::before{content:"";position:fixed;inset:0;background:url("./icons/esmlg.png") center center/min(68vw,68vh) no-repeat;opacity:.13;pointer-events:none;z-index:0}
+.container{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;background:white;padding:30px;border-radius:16px;box-shadow:0 8px 30px #0001}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:78px;height:78px;object-fit:contain;flex:none}h1{font-size:24px;margin:0;line-height:1.25}.subtitle{color:#64748b;font-size:14px;margin:8px 0 22px}
+.intro{padding:20px;background:#f2f7fc;border:1px solid #dce7f3;border-radius:12px}.intro h2{margin:0 0 6px;color:#17477e}.intro p{margin:0;color:#4b5f78;line-height:1.5}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.feature{padding:15px;border:1px solid #d7dfeb;border-radius:10px;background:#fff}.feature strong{display:block;color:#17477e;margin-bottom:6px}.feature span{font-size:13px;line-height:1.45;color:#64748b}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.actions button,.submit,.back-button,.tab-button{padding:12px 16px;border:0;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer}.primary,.submit{background:#17477e;color:white}.secondary{background:#16844b;color:white}.back-button,.tab-button{background:#fff;border:1px solid #cbd5e1;color:#18345c}.tab-button.active{background:#17477e;color:white;border-color:#17477e}.actions button{flex:1;min-width:190px}
+.panel{margin-top:18px;padding:18px;text-align:left;border:1px solid #d7dfeb;border-radius:10px;background:#f8fafc}.panel h2{margin:0 0 10px;color:#17477e;font-size:19px}.panel p{font-size:14px;line-height:1.5}
+.login-form{max-width:480px;margin:18px auto 0}.login-form label,.change-form label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}.login-form input,.change-form input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}.submit{width:100%;margin-top:18px}.submit:disabled{opacity:.6;cursor:wait}.hint{color:#64748b;font-size:13px;line-height:1.5}.status-message{font-size:14px;margin-top:14px;min-height:18px;color:#b42318}.status-message.success{color:#137547}
+.public-notices{display:grid;gap:10px;margin:14px 0}.public-notice{padding:13px;border:1px solid #d7dfeb;border-radius:9px;background:#fff}.public-notice h3{margin:0 0 6px;color:#17477e;font-size:16px}.public-notice p{margin:7px 0;white-space:pre-wrap}.public-meta{font-size:12px;color:#64748b}
+.dashboard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.dashboard-head h2{margin:0 0 6px}.student-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.summary-item{padding:14px;background:#f2f7fc;border-radius:9px}.summary-item span{display:block;color:#64748b;font-size:12px;margin-bottom:4px}.summary-item strong{color:#17477e}
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.table-wrap{overflow-x:auto;background:white;border:1px solid #dce4ed;border-radius:8px}table{border-collapse:collapse;width:100%;min-width:580px}th,td{padding:10px;border-bottom:1px solid #e8edf3;text-align:left;font-size:13px}th{background:#f3f6fa;color:#35506f}tbody tr:last-child td{border-bottom:0}.empty{padding:14px;background:white;border-radius:8px;color:#64748b}
+footer{text-align:center;font-size:12px;color:#8792a3;margin-top:25px}[hidden]{display:none!important}
+@media(max-width:650px){body{padding:10px}.container{padding:20px}.feature-grid,.student-summary{grid-template-columns:1fr}.brand{align-items:flex-start}.logo{width:62px;height:62px}h1{font-size:20px}.actions{display:grid}.actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -46,36 +29,96 @@ footer{font-size:12px;color:#8792a3;margin-top:25px}
     <img class="logo" src="./icons/esmlg.png" alt="Logótipo oficial da ESMLG">
     <h1>Escola Secundária Maria da Luz Guebuza de Mupaculane</h1>
   </div>
-  <p class="subtitle">Portal Escolar</p>
+  <p class="subtitle">Portal Escolar · Informação e resultados académicos</p>
 
-  <div class="actions" id="mainActions">
-    <button type="button" class="secondary" id="consultButton">Entrar para consulta</button>
-    <button type="button" class="primary" id="reservedButton">Acesso reservado</button>
-  </div>
-
-  <section class="panel" id="consultPanel" hidden>
-    <h2>Consulta pública</h2>
-    <p>Bem-vindo ao portal escolar da ESMLG Mupaculane.</p>
-    <p class="readonly-note">Está em modo de consulta. Não é possível registar, alterar ou apagar dados, lançar notas, validar exames ou gerir utilizadores.</p>
-    <h2>Informações da escola</h2>
-    <div id="publicNotices" class="public-notices" aria-live="polite">
-      <p class="public-meta">A carregar informações…</p>
+  <section id="homeView">
+    <div class="intro">
+      <h2>Bem-vindo ao portal da ESMLG</h2>
+      <p>Consulte as suas notas, a pauta aprovada da turma e os dados da sua matrícula num só lugar.</p>
     </div>
-    <button type="button" class="back-button" id="backFromConsult">Voltar</button>
+    <div class="feature-grid" aria-label="Serviços disponíveis">
+      <div class="feature"><strong>Consulta de pauta</strong><span>Veja as notas aprovadas dos alunos da sua turma.</span></div>
+      <div class="feature"><strong>Minhas notas</strong><span>Acompanhe os resultados associados ao seu código.</span></div>
+      <div class="feature"><strong>Minha turma</strong><span>Confirme a turma e o ano lectivo da matrícula activa.</span></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="secondary" id="studentAccessButton">Entrar como aluno</button>
+      <button type="button" class="primary" id="reservedButton">Acesso da direcção e professores</button>
+    </div>
+    <section class="panel">
+      <h2>Informações da escola</h2>
+      <div id="publicNotices" class="public-notices" aria-live="polite"><p class="public-meta">A carregar informações…</p></div>
+    </section>
   </section>
 
-  <form id="loginForm" class="login-form">
+  <form id="studentLoginForm" class="panel login-form" hidden>
+    <h2>Acesso do aluno</h2>
+    <p class="hint">Use o código fornecido pela escola. Na primeira entrada, a senha é a data de nascimento no formato DDMMAAAA.</p>
+    <label for="studentCode">Código do aluno</label>
+    <input id="studentCode" autocomplete="username" required maxlength="40" autocapitalize="characters">
+    <label for="studentPassword">Senha ou data de nascimento (DDMMAAAA)</label>
+    <input id="studentPassword" type="password" autocomplete="current-password" required>
+    <button class="submit" id="studentLoginSubmit" type="submit">Entrar e consultar</button>
+    <button type="button" class="back-button" id="backFromStudent" style="width:100%;margin-top:10px">Voltar</button>
+    <p id="studentLoginMessage" class="status-message" role="status" aria-live="polite"></p>
+  </form>
+
+  <form id="adminLoginForm" class="panel login-form" hidden>
     <h2>Acesso reservado</h2>
-    <p>Área exclusiva para administração e professores autorizados.</p>
+    <p class="hint">Área exclusiva para a direcção e professores autorizados.</p>
     <label for="email">Email</label>
     <input id="email" type="email" autocomplete="username" required>
     <label for="password">Palavra-passe</label>
     <input id="password" type="password" autocomplete="current-password" required>
-    <button class="submit" id="submitButton" type="submit">Entrar</button>
-    <button type="button" class="back-button" id="backFromLogin" style="margin-top:10px">Voltar</button>
+    <button class="submit" id="adminLoginSubmit" type="submit">Entrar</button>
+    <button type="button" class="back-button" id="backFromAdmin" style="width:100%;margin-top:10px">Voltar</button>
+    <p id="adminLoginMessage" class="status-message" role="status" aria-live="polite"></p>
   </form>
 
-  <p id="message" role="status" aria-live="polite"></p>
+  <section id="passwordChangeView" class="panel" hidden>
+    <h2>Crie uma senha pessoal</h2>
+    <p class="hint">Para proteger as suas notas, troque agora a senha inicial pela data de nascimento.</p>
+    <form id="passwordChangeForm" class="change-form">
+      <label for="newStudentPassword">Nova senha (mínimo 8 caracteres)</label>
+      <input id="newStudentPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="confirmStudentPassword">Confirmar nova senha</label>
+      <input id="confirmStudentPassword" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="submit" id="changePasswordSubmit" type="submit">Guardar senha e continuar</button>
+    </form>
+    <p id="passwordChangeMessage" class="status-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="studentDashboard" class="panel" hidden>
+    <div class="dashboard-head">
+      <div><h2>Área do aluno</h2><p id="studentWelcome" class="hint"></p></div>
+      <button id="studentLogout" type="button" class="back-button">Terminar sessão</button>
+    </div>
+    <div class="student-summary">
+      <div class="summary-item"><span>Código</span><strong id="summaryCode">—</strong></div>
+      <div class="summary-item"><span>Turma</span><strong id="summaryClass">—</strong></div>
+      <div class="summary-item"><span>Ano lectivo</span><strong id="summaryYear">—</strong></div>
+    </div>
+    <div class="tab-row" role="tablist" aria-label="Consultas do aluno">
+      <button type="button" class="tab-button active" data-student-pane="myGrades">Minhas notas</button>
+      <button type="button" class="tab-button" data-student-pane="classGrades">Pauta da turma</button>
+      <button type="button" class="tab-button" data-student-pane="myClass">Minha turma</button>
+    </div>
+    <section id="myGrades" class="student-pane">
+      <h3>As minhas notas aprovadas</h3>
+      <div id="myGradesRows"></div>
+    </section>
+    <section id="classGrades" class="student-pane" hidden>
+      <h3>Pauta aprovada da turma</h3>
+      <p class="hint">Só são apresentadas notas aprovadas pela escola.</p>
+      <div id="classGradesRows"></div>
+    </section>
+    <section id="myClass" class="student-pane" hidden>
+      <h3>Dados da matrícula activa</h3>
+      <div id="myClassDetails"></div>
+    </section>
+    <p id="studentDashboardMessage" class="status-message" role="status" aria-live="polite"></p>
+  </section>
+
   <footer>ESMLG Mupaculane · Portal Escolar</footer>
 </main>
 
@@ -83,130 +126,137 @@ footer{font-size:12px;color:#8792a3;margin-top:25px}
 <script>
 const SUPABASE_URL="https://zmogodizkowedvxfauht.supabase.co";
 const SUPABASE_KEY="sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3";
-const mainActions=document.getElementById("mainActions");
-const consultPanel=document.getElementById("consultPanel");
-const loginForm=document.getElementById("loginForm");
-const message=document.getElementById("message");
-const submitButton=document.getElementById("submitButton");
-const publicNotices=document.getElementById("publicNotices");
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const labels={aviso:"Aviso",noticia:"Notícia",evento:"Evento"};
+let studentProfile=null;
 
 function escapeHtml(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-
+function syntheticStudentEmail(code){
+  const normalized=String(code||"").trim().toLowerCase();
+  if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(normalized))throw new Error("Confirma o código do aluno.");
+  return `aluno.${normalized}@login.esmlg.invalid`;
+}
+function formatDate(value){
+  if(!value)return "—";
+  const date=new Date(value+"T00:00:00");
+  return Number.isNaN(date.valueOf())?"—":date.toLocaleDateString("pt-MZ");
+}
+function showOnly(view){
+  ["homeView","studentLoginForm","adminLoginForm","passwordChangeView","studentDashboard"].forEach(id=>$(id).hidden=id!==view);
+}
+function renderNotices(items){
+  if(!items?.length){$("publicNotices").innerHTML='<p class="public-meta">Ainda não há avisos ou eventos publicados.</p>';return;}
+  $("publicNotices").innerHTML=items.map(item=>{
+    const eventDate=item.event_date?` · Data: ${formatDate(item.event_date)}`:"";
+    return `<article class="public-notice"><h3>${escapeHtml(item.title)}</h3><div class="public-meta">${labels[item.kind]||"Informação"} · Publicado ${formatDate(item.published_at)}${eventDate}</div><p>${escapeHtml(item.body)}</p></article>`;
+  }).join("");
+}
 async function loadPublicInformation(){
-  publicNotices.innerHTML='<p class="public-meta">A carregar informações…</p>';
-  if(!window.supabase){
-    publicNotices.innerHTML='<p class="public-meta">As informações não estão disponíveis neste momento.</p>';
-    return;
-  }
-
+  if(!db){$("publicNotices").innerHTML='<p class="public-meta">As informações não estão disponíveis neste momento.</p>';return;}
   try{
-    const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-      auth:{autoRefreshToken:false,persistSession:false}
-    });
     const today=new Date().toISOString().slice(0,10);
-    const {data,error}=await client
-      .from("school_announcements")
-      .select("id,title,body,kind,event_date,published_at")
-      .eq("is_published",true)
-      .lte("published_at",new Date().toISOString())
-      .or(`expires_at.is.null,expires_at.gte.${today}`)
-      .order("published_at",{ascending:false})
-      .limit(30);
-
+    const {data,error}=await db.from("school_announcements").select("id,title,body,kind,event_date,published_at")
+      .eq("is_published",true).lte("published_at",new Date().toISOString())
+      .or(`expires_at.is.null,expires_at.gte.${today}`).order("published_at",{ascending:false}).limit(30);
     if(error)throw error;
-    if(!data?.length){
-      publicNotices.innerHTML='<p class="public-meta">Ainda não há avisos ou eventos publicados.</p>';
-      return;
-    }
+    renderNotices(data);
+  }catch(error){console.error(error);$("publicNotices").innerHTML='<p class="public-meta">Não foi possível carregar as informações da escola.</p>';}
+}
+function gradeTable(items,ownOnly=false,code=""){
+  const rows=ownOnly?items.filter(item=>item.enrollments?.students?.student_number===code):items;
+  if(!rows.length)return '<p class="empty">Ainda não há notas aprovadas para apresentar.</p>';
+  return `<div class="table-wrap"><table><thead><tr>${ownOnly?"":"<th>Aluno</th>"}<th>Disciplina</th><th>Avaliação</th><th>Período</th><th>Nota</th></tr></thead><tbody>${rows.map(item=>`<tr>${ownOnly?"":`<td>${escapeHtml(item.enrollments?.students?.full_name||"—")}</td>`}<td>${escapeHtml(item.subjects?.name||"—")}</td><td>${escapeHtml(item.assessment_type||"—")}</td><td>${escapeHtml(item.term||"—")}</td><td><strong>${escapeHtml(item.score)}</strong></td></tr>`).join("")}</tbody></table></div>`;
+}
+async function loadStudentDashboard(user){
+  const {data:profile,error:profileError}=await db.from("profiles").select("id,full_name,role,must_change_password").eq("id",user.id).single();
+  if(profileError||profile?.role!=="student")throw new Error("Este código não tem uma conta de aluno activa.");
+  studentProfile=profile;
+  if(profile.must_change_password){showOnly("passwordChangeView");return;}
 
-    const labels={aviso:"Aviso",noticia:"Notícia",evento:"Evento"};
-    publicNotices.innerHTML=data.map(item=>{
-      const eventDate=item.event_date
-        ?` · Data: ${escapeHtml(new Date(item.event_date+"T00:00:00").toLocaleDateString("pt-MZ"))}`
-        :"";
-      const publishedDate=new Date(item.published_at).toLocaleDateString("pt-MZ");
-      return `<article class="public-notice">
-        <h3>${escapeHtml(item.title)}</h3>
-        <div class="public-meta">${labels[item.kind]||"Informação"} · Publicado ${escapeHtml(publishedDate)}${eventDate}</div>
-        <p>${escapeHtml(item.body)}</p>
-      </article>`;
-    }).join("");
-  }catch(error){
-    console.error(error);
-    publicNotices.innerHTML='<p class="public-meta">Não foi possível carregar as informações da escola. Tenta novamente mais tarde.</p>';
-  }
+  const {data:student,error:studentError}=await db.from("students").select("id,student_number,full_name").eq("profile_id",user.id).single();
+  if(studentError||!student)throw new Error("O registo do aluno ainda não está ligado à conta. Contacte a secretaria.");
+  const {data:enrollment,error:enrollmentError}=await db.from("enrollments")
+    .select("id,class_id,academic_year_id,status,classes(name,level,section),academic_years(name)")
+    .eq("student_id",student.id).eq("status","active").order("created_at",{ascending:false}).limit(1).maybeSingle();
+  if(enrollmentError)throw enrollmentError;
+  if(!enrollment){showOnly("studentDashboard");$("studentWelcome").textContent=student.full_name;$("summaryCode").textContent=student.student_number;$("myClassDetails").innerHTML='<p class="empty">Ainda não existe matrícula activa. Contacte a secretaria.</p>';$("myGradesRows").innerHTML='<p class="empty">As notas ficam disponíveis depois da matrícula e da aprovação.</p>';$("classGradesRows").innerHTML='<p class="empty">Ainda não existe uma turma activa.</p>';return;}
+
+  const {data:grades,error:gradesError}=await db.from("grades")
+    .select("id,score,term,assessment_type,validation_status,enrollments!inner(student_id,class_id,academic_year_id,students!inner(student_number,full_name)),subjects(name)")
+    .eq("validation_status","approved").eq("enrollments.class_id",enrollment.class_id)
+    .eq("enrollments.academic_year_id",enrollment.academic_year_id).order("term").order("assessment_type");
+  if(gradesError)throw gradesError;
+
+  $("studentWelcome").textContent=`${student.full_name} · consulta individual`;
+  $("summaryCode").textContent=student.student_number;
+  $("summaryClass").textContent=[enrollment.classes?.name,enrollment.classes?.section].filter(Boolean).join(" · ")||"—";
+  $("summaryYear").textContent=enrollment.academic_years?.name||"—";
+  $("myGradesRows").innerHTML=gradeTable(grades||[],true,student.student_number);
+  $("classGradesRows").innerHTML=gradeTable(grades||[],false);
+  $("myClassDetails").innerHTML=`<div class="student-summary"><div class="summary-item"><span>Turma</span><strong>${escapeHtml(enrollment.classes?.name||"—")}</strong></div><div class="summary-item"><span>Nível</span><strong>${escapeHtml(enrollment.classes?.level||"—")}</strong></div><div class="summary-item"><span>Ano lectivo</span><strong>${escapeHtml(enrollment.academic_years?.name||"—")}</strong></div></div><p class="hint">A pauta apresenta apenas notas aprovadas pela escola.</p>`;
+  showOnly("studentDashboard");
 }
 
-function showHome(){
-  mainActions.hidden=false;
-  consultPanel.hidden=true;
-  loginForm.classList.remove("open");
-  loginForm.reset();
-  message.textContent="";
-}
-document.getElementById("consultButton").addEventListener("click",async()=>{
-  mainActions.hidden=true;
-  consultPanel.hidden=false;
-  loginForm.classList.remove("open");
-  message.textContent="";
-  await loadPublicInformation();
-});
-document.getElementById("reservedButton").addEventListener("click",()=>{
-  mainActions.hidden=true;
-  consultPanel.hidden=true;
-  loginForm.classList.add("open");
-  message.textContent="";
-  document.getElementById("email").focus();
-});
-document.getElementById("backFromConsult").addEventListener("click",showHome);
-document.getElementById("backFromLogin").addEventListener("click",showHome);
+$("studentAccessButton").onclick=()=>{showOnly("studentLoginForm");$("studentCode").focus();};
+$("reservedButton").onclick=()=>{showOnly("adminLoginForm");$("email").focus();};
+$("backFromStudent").onclick=$("backFromAdmin").onclick=()=>showOnly("homeView");
 
-loginForm.addEventListener("submit",async event=>{
+$("studentLoginForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  message.textContent="";
-  if(!window.supabase){
-    message.textContent="Não foi possível carregar o serviço de autenticação. Verifique a ligação à Internet.";
-    return;
-  }
-  submitButton.disabled=true;
-  submitButton.textContent="A verificar...";
-  let client;
+  const button=$("studentLoginSubmit"),message=$("studentLoginMessage");
+  message.textContent="";message.classList.remove("success");button.disabled=true;button.textContent="A verificar…";
   try{
-    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    const {data,error}=await client.auth.signInWithPassword({
-      email:document.getElementById("email").value.trim(),
-      password:document.getElementById("password").value
-    });
-    if(error) throw error;
-
-    const {data:profile,error:profileError}=await client
-      .from("profiles").select("role").eq("id",data.user.id).single();
-
-    if(profileError||!profile) throw new Error("Não foi possível identificar o perfil desta conta.");
-    if(!["admin","teacher"].includes(profile.role)){
-      await client.auth.signOut();
-      throw new Error("Esta conta não tem autorização para o acesso reservado.");
-    }
-    message.textContent="Acesso autorizado. A abrir o painel...";
-    window.location.href="./painel.html";
+    if(!db)throw new Error("O serviço de acesso não está disponível.");
+    const {data,error}=await db.auth.signInWithPassword({email:syntheticStudentEmail($("studentCode").value),password:$("studentPassword").value});
+    if(error)throw error;
+    await loadStudentDashboard(data.user);
   }catch(error){
     console.error(error);
-    message.textContent=error.message==="Invalid login credentials"
-      ?"Email ou palavra-passe incorrectos."
-      :(error.message||"Não foi possível iniciar sessão.");
-  }finally{
-    submitButton.disabled=false;
-    submitButton.textContent="Entrar";
-  }
+    message.textContent=error.message==="Invalid login credentials"?"Código ou senha incorrectos.":(error.message||"Não foi possível iniciar sessão.");
+    if(db)await db.auth.signOut();
+  }finally{button.disabled=false;button.textContent="Entrar e consultar";}
 });
+
+$("adminLoginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("adminLoginSubmit"),message=$("adminLoginMessage");
+  message.textContent="";button.disabled=true;button.textContent="A verificar…";
+  try{
+    if(!db)throw new Error("O serviço de acesso não está disponível.");
+    const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error)throw error;
+    const {data:profile,error:profileError}=await db.from("profiles").select("role").eq("id",data.user.id).single();
+    if(profileError||!profile||!["admin","teacher"].includes(profile.role)){await db.auth.signOut();throw new Error("Esta conta não tem autorização para o acesso reservado.");}
+    window.location.href="./painel.html";
+  }catch(error){console.error(error);message.textContent=error.message==="Invalid login credentials"?"Email ou palavra-passe incorrectos.":(error.message||"Não foi possível iniciar sessão.");}
+  finally{button.disabled=false;button.textContent="Entrar";}
+});
+
+$("passwordChangeForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const message=$("passwordChangeMessage"),button=$("changePasswordSubmit"),password=$("newStudentPassword").value;
+  message.textContent="";message.classList.remove("success");
+  if(password!==$("confirmStudentPassword").value){message.textContent="As senhas não coincidem.";return;}
+  button.disabled=true;button.textContent="A guardar…";
+  try{
+    const {error}=await db.functions.invoke("change-student-password",{body:{password}});
+    if(error)throw error;
+    message.textContent="Senha actualizada.";message.classList.add("success");
+    const {data:{user}}=await db.auth.getUser();
+    await loadStudentDashboard(user);
+  }catch(error){console.error(error);message.textContent=error.message||"Não foi possível actualizar a senha.";}
+  finally{button.disabled=false;button.textContent="Guardar senha e continuar";}
+});
+
+document.querySelectorAll("[data-student-pane]").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-student-pane]").forEach(item=>item.classList.toggle("active",item===button));
+  document.querySelectorAll(".student-pane").forEach(pane=>pane.hidden=pane.id!==button.dataset.studentPane);
+}));
+$("studentLogout").onclick=async()=>{if(db)await db.auth.signOut();studentProfile=null;showOnly("homeView");$("studentLoginForm").reset();};
+loadPublicInformation();
 </script>
 </body>
 </html>
