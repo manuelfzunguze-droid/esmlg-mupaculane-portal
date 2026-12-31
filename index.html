@@ -28,6 +28,11 @@ input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-si
 .panel{margin-top:18px;padding:18px;text-align:left;border:1px solid #d7dfeb;border-radius:10px;background:#f8fafc}
 .panel h2{margin:0 0 10px;color:#17477e;font-size:19px}
 .panel p{font-size:14px;line-height:1.5}
+.public-notices{display:grid;gap:10px;margin:14px 0}
+.public-notice{padding:13px;border:1px solid #d7dfeb;border-radius:9px;background:#fff}
+.public-notice h3{margin:0 0 6px;color:#17477e;font-size:16px}
+.public-notice p{margin:7px 0;white-space:pre-wrap}
+.public-meta{font-size:12px;color:#64748b}
 .readonly-note{padding:10px;background:#eaf5ee;border-left:4px solid #16844b;border-radius:5px}
 #message{font-size:14px;margin-top:15px;color:#b42318;min-height:18px}
 footer{font-size:12px;color:#8792a3;margin-top:25px}
@@ -52,7 +57,10 @@ footer{font-size:12px;color:#8792a3;margin-top:25px}
     <h2>Consulta pública</h2>
     <p>Bem-vindo ao portal escolar da ESMLG Mupaculane.</p>
     <p class="readonly-note">Está em modo de consulta. Não é possível registar, alterar ou apagar dados, lançar notas, validar exames ou gerir utilizadores.</p>
-    <p id="publicInfo">Os avisos, notícias, calendário e outras informações públicas da escola serão apresentados nesta área quando forem ligados à base de dados.</p>
+    <h2>Informações da escola</h2>
+    <div id="publicNotices" class="public-notices" aria-live="polite">
+      <p class="public-meta">A carregar informações…</p>
+    </div>
     <button type="button" class="back-button" id="backFromConsult">Voltar</button>
   </section>
 
@@ -80,6 +88,62 @@ const consultPanel=document.getElementById("consultPanel");
 const loginForm=document.getElementById("loginForm");
 const message=document.getElementById("message");
 const submitButton=document.getElementById("submitButton");
+const publicNotices=document.getElementById("publicNotices");
+
+function escapeHtml(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+async function loadPublicInformation(){
+  publicNotices.innerHTML='<p class="public-meta">A carregar informações…</p>';
+  if(!window.supabase){
+    publicNotices.innerHTML='<p class="public-meta">As informações não estão disponíveis neste momento.</p>';
+    return;
+  }
+
+  try{
+    const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{autoRefreshToken:false,persistSession:false}
+    });
+    const today=new Date().toISOString().slice(0,10);
+    const {data,error}=await client
+      .from("school_announcements")
+      .select("id,title,body,kind,event_date,published_at")
+      .eq("is_published",true)
+      .lte("published_at",new Date().toISOString())
+      .or(`expires_at.is.null,expires_at.gte.${today}`)
+      .order("published_at",{ascending:false})
+      .limit(30);
+
+    if(error)throw error;
+    if(!data?.length){
+      publicNotices.innerHTML='<p class="public-meta">Ainda não há avisos ou eventos publicados.</p>';
+      return;
+    }
+
+    const labels={aviso:"Aviso",noticia:"Notícia",evento:"Evento"};
+    publicNotices.innerHTML=data.map(item=>{
+      const eventDate=item.event_date
+        ?` · Data: ${escapeHtml(new Date(item.event_date+"T00:00:00").toLocaleDateString("pt-MZ"))}`
+        :"";
+      const publishedDate=new Date(item.published_at).toLocaleDateString("pt-MZ");
+      return `<article class="public-notice">
+        <h3>${escapeHtml(item.title)}</h3>
+        <div class="public-meta">${labels[item.kind]||"Informação"} · Publicado ${escapeHtml(publishedDate)}${eventDate}</div>
+        <p>${escapeHtml(item.body)}</p>
+      </article>`;
+    }).join("");
+  }catch(error){
+    console.error(error);
+    publicNotices.innerHTML='<p class="public-meta">Não foi possível carregar as informações da escola. Tenta novamente mais tarde.</p>';
+  }
+}
 
 function showHome(){
   mainActions.hidden=false;
@@ -88,11 +152,12 @@ function showHome(){
   loginForm.reset();
   message.textContent="";
 }
-document.getElementById("consultButton").addEventListener("click",()=>{
+document.getElementById("consultButton").addEventListener("click",async()=>{
   mainActions.hidden=true;
   consultPanel.hidden=false;
   loginForm.classList.remove("open");
   message.textContent="";
+  await loadPublicInformation();
 });
 document.getElementById("reservedButton").addEventListener("click",()=>{
   mainActions.hidden=true;

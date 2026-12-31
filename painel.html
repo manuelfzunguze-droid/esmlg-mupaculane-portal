@@ -125,7 +125,7 @@ h2 {
   margin-bottom:5px;
 }
 
-input,select {
+input,select,textarea {
   width:100%;
   padding:11px;
   border:1px solid #cbd5e1;
@@ -224,6 +224,17 @@ th {
   text-transform:uppercase;
   color:var(--muted);
   background:#f8fafc;
+}
+
+.announcement-body {
+  min-height:140px;
+  resize:vertical;
+}
+
+.action-buttons {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
 }
 
 .status {
@@ -383,6 +394,7 @@ th {
   <button data-pane="periods">Períodos de lançamento</button>
   <button data-pane="reviews">Validar exames</button>
   <button data-pane="teachers">Professores</button>
+  <button data-pane="publicInfo">Avisos públicos</button>
   <button data-pane="teacherArea" id="teacherTab" class="hidden">Área do professor</button>
 </nav>
 
@@ -425,6 +437,7 @@ th {
             <th>Nome</th>
             <th>Data nascimento</th>
             <th>Registo</th>
+            <th>Acção</th>
           </tr>
         </thead>
         <tbody id="studentsRows"></tbody>
@@ -462,7 +475,7 @@ th {
     <h2>Turmas registadas</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Turma</th><th>Nível</th><th>Ano lectivo</th></tr></thead>
+        <thead><tr><th>Turma</th><th>Nível</th><th>Ano lectivo</th><th>Acção</th></tr></thead>
         <tbody id="classesRows"></tbody>
       </table>
     </div>
@@ -488,7 +501,7 @@ th {
     <h2>Disciplinas</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Disciplina</th><th>Código</th></tr></thead>
+        <thead><tr><th>Disciplina</th><th>Código</th><th>Acção</th></tr></thead>
         <tbody id="subjectsRows"></tbody>
       </table>
     </div>
@@ -524,7 +537,7 @@ th {
     <h2>Anos lectivos</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Ano</th><th>Início</th><th>Fim</th><th>Activo</th></tr></thead>
+        <thead><tr><th>Ano</th><th>Início</th><th>Fim</th><th>Activo</th><th>Acção</th></tr></thead>
         <tbody id="yearsRows"></tbody>
       </table>
     </div>
@@ -801,7 +814,7 @@ th {
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Código</th><th>Nome</th><th>Email</th><th>Especialização</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Código</th><th>Nome</th><th>Email</th><th>Especialização</th><th>Estado</th><th>Acção</th></tr></thead>
         <tbody id="teachersRows"></tbody>
       </table>
     </div>
@@ -830,7 +843,7 @@ th {
     </form>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Professor</th><th>Turma</th><th>Disciplina</th></tr></thead>
+        <thead><tr><th>Professor</th><th>Turma</th><th>Disciplina</th><th>Acção</th></tr></thead>
         <tbody id="assignmentsRows"></tbody>
       </table>
     </div>
@@ -853,6 +866,61 @@ th {
       </div>
       <div><button class="primary">Guardar director</button></div>
     </form>
+  </div>
+</section>
+
+<section class="pane" id="publicInfo">
+  <div class="card">
+    <h2>Publicar avisos, notícias e eventos</h2>
+    <p class="subtle">
+      O que estiver marcado como publicado aparece na página pública. Rascunhos ficam visíveis apenas aqui.
+    </p>
+    <form id="announcementForm" class="grid">
+      <input type="hidden" name="id">
+      <div class="field">
+        <label for="announcementKind">Tipo de informação</label>
+        <select name="kind" id="announcementKind" required>
+          <option value="aviso">Aviso</option>
+          <option value="noticia">Notícia</option>
+          <option value="evento">Evento</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="announcementTitle">Título</label>
+        <input name="title" id="announcementTitle" required maxlength="160">
+      </div>
+      <div class="field">
+        <label for="announcementEventDate">Data do evento (opcional)</label>
+        <input name="event_date" id="announcementEventDate" type="date">
+      </div>
+      <div class="field">
+        <label for="announcementExpiresAt">Ocultar depois de (opcional)</label>
+        <input name="expires_at" id="announcementExpiresAt" type="date">
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label for="announcementBody">Informação</label>
+        <textarea class="announcement-body" name="body" id="announcementBody" required maxlength="5000"></textarea>
+      </div>
+      <div class="field">
+        <label><input name="is_published" type="checkbox" style="width:auto"> Publicar agora</label>
+      </div>
+      <div class="action-buttons">
+        <button class="primary" id="announcementSave" type="submit">Guardar informação</button>
+        <button class="secondary" id="announcementCancel" type="button">Limpar formulário</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <div class="headerline">
+      <h2>Informações registadas</h2>
+      <button class="secondary" id="reloadAnnouncements" type="button">Actualizar</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Título</th><th>Tipo</th><th>Data</th><th>Estado</th><th>Acção</th></tr></thead>
+        <tbody id="announcementsRows"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -880,7 +948,8 @@ let cache={
   requests:[],
   teachers:[],
   assignments:[],
-  periods:[]
+  periods:[],
+  announcements:[]
 };
 
 let currentUser=null;
@@ -923,6 +992,17 @@ async function readProfile(session){
     throw new Error('Esta conta não tem acesso ao painel.');
   }
 
+  if(data.role==='teacher'){
+    const {data:teacher,error:teacherError}=await db
+      .from('teachers')
+      .select('employment_status')
+      .eq('profile_id',session.user.id)
+      .maybeSingle();
+    if(teacherError||teacher?.employment_status!=='active'){
+      throw new Error('O acesso deste professor está desactivado. Fala com a administração da escola.');
+    }
+  }
+
   currentUser=session.user;
   currentRole=data.role;
 
@@ -936,7 +1016,7 @@ async function readProfile(session){
 async function loadAll(){
 
   const [
-    y,c,s,st,e,g,rq,t,ta,pr
+    y,c,s,st,e,g,rq,t,ta,pr,a
   ]=await Promise.all([
 
     db.from('academic_years')
@@ -977,11 +1057,15 @@ async function loadAll(){
 
     db.from('grade_entry_periods')
       .select('id,academic_year_id,class_id,subject_id,assessment_type,term,is_open,opens_at,closes_at,academic_years(name),classes(name),subjects(name)')
+      .order('created_at',{ascending:false}),
+
+    db.from('school_announcements')
+      .select('id,title,body,kind,event_date,is_published,published_at,expires_at,created_by,created_at')
       .order('created_at',{ascending:false})
 
   ]);
 
-  for(const r of [y,c,s,st,e,g,rq,t,ta,pr]){
+  for(const r of [y,c,s,st,e,g,rq,t,ta,pr,a]){
     if(r.error)throw r.error;
   }
 
@@ -994,7 +1078,8 @@ async function loadAll(){
     requests:rq.data,
     teachers:t.data,
     assignments:ta.data,
-    periods:pr.data
+    periods:pr.data,
+    announcements:a.data
   };
 
   $('nYears').textContent=y.data.length;
@@ -1007,23 +1092,26 @@ async function loadAll(){
       <td>${esc(x.start_date||'—')}</td>
       <td>${esc(x.end_date||'—')}</td>
       <td>${x.is_active?'Sim':'Não'}</td>
+      <td><button type="button" class="danger" data-delete-table="academic_years" data-delete-id="${esc(x.id)}" data-delete-label="ano lectivo ${esc(x.name)}">Apagar</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="4">Sem anos lectivos.</td></tr>';
+  `).join('')||'<tr><td colspan="5">Sem anos lectivos.</td></tr>';
 
   $('classesRows').innerHTML=c.data.map(x=>`
     <tr>
       <td>${esc(x.name)}</td>
       <td>${esc(x.level||'—')}</td>
       <td>${esc(x.academic_years?.name||'—')}</td>
+      <td><button type="button" class="danger" data-delete-table="classes" data-delete-id="${esc(x.id)}" data-delete-label="turma ${esc(x.name)}">Apagar</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="3">Sem turmas.</td></tr>';
+  `).join('')||'<tr><td colspan="4">Sem turmas.</td></tr>';
 
   $('subjectsRows').innerHTML=s.data.map(x=>`
     <tr>
       <td>${esc(x.name)}</td>
       <td>${esc(x.code||'—')}</td>
+      <td><button type="button" class="danger" data-delete-table="subjects" data-delete-id="${esc(x.id)}" data-delete-label="disciplina ${esc(x.name)}">Apagar</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="2">Sem disciplinas.</td></tr>';
+  `).join('')||'<tr><td colspan="3">Sem disciplinas.</td></tr>';
 
   $('studentsRows').innerHTML=st.data.map(x=>`
     <tr>
@@ -1031,8 +1119,9 @@ async function loadAll(){
       <td>${esc(x.full_name||'—')}</td>
       <td>${esc(x.birth_date||'—')}</td>
       <td>${esc(x.enrollment_date||'—')}</td>
+      <td><button type="button" class="danger" data-delete-table="students" data-delete-id="${esc(x.id)}" data-delete-label="aluno ${esc(x.student_number)}">Apagar</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="4">Sem alunos.</td></tr>';
+  `).join('')||'<tr><td colspan="5">Sem alunos.</td></tr>';
 
   $('enrollmentsRows').innerHTML=e.data.map(x=>`
     <tr>
@@ -1059,6 +1148,7 @@ async function loadAll(){
           <option value="approved" ${x.status==='approved'?'selected':''}>Aprovado</option>
           <option value="rejected" ${x.status==='rejected'?'selected':''}>Recusado</option>
         </select>
+        <button type="button" class="danger" data-delete-table="enrollment_requests" data-delete-id="${esc(x.id)}" data-delete-label="pedido de ${esc(x.student_name)}" style="margin-top:6px">Apagar pedido</button>
       </td>
     </tr>
   `).join('')||'<tr><td colspan="8">Ainda não há pedidos online.</td></tr>';
@@ -1101,6 +1191,7 @@ async function loadAll(){
           data-period-toggle="${x.id}" data-open="${x.is_open}">
           ${x.is_open?'Fechar':'Abrir'}
         </button>
+        <button type="button" class="danger" data-delete-table="grade_entry_periods" data-delete-id="${esc(x.id)}" data-delete-label="período de lançamento" style="margin-top:6px">Apagar</button>
       </td>
     </tr>
   `).join('')||'<tr><td colspan="7">Ainda não existem períodos.</td></tr>';
@@ -1218,17 +1309,161 @@ async function loadAll(){
       <td>${esc(x.profiles?.email||'—')}</td>
       <td>${esc(x.specialization||'—')}</td>
       <td>${x.employment_status==='active'?'Activo':'Inactivo'}</td>
+      <td><button type="button" class="${x.employment_status==='active'?'danger':'secondary'}" data-teacher-status="${esc(x.profile_id)}" data-next-status="${x.employment_status==='active'?'inactive':'active'}">${x.employment_status==='active'?'Desactivar':'Reactivar'}</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="5">Ainda não há professores registados.</td></tr>';
+  `).join('')||'<tr><td colspan="6">Ainda não há professores registados.</td></tr>';
+
+  $('announcementsRows').innerHTML=a.data.map(x=>`
+    <tr>
+      <td>${esc(x.title)}</td>
+      <td>${x.kind==='noticia'?'Notícia':x.kind==='evento'?'Evento':'Aviso'}</td>
+      <td>${esc(x.event_date?new Date(x.event_date+'T00:00:00').toLocaleDateString('pt-MZ'):'—')}</td>
+      <td>${x.is_published?'Publicado':'Rascunho'}</td>
+      <td><div class="action-buttons">
+        <button type="button" class="secondary" data-announcement-edit="${esc(x.id)}">Editar</button>
+        <button type="button" class="secondary" data-announcement-toggle="${esc(x.id)}">${x.is_published?'Retirar':'Publicar'}</button>
+        <button type="button" class="danger" data-announcement-delete="${esc(x.id)}">Apagar</button>
+      </div></td>
+    </tr>
+  `).join('')||'<tr><td colspan="5">Ainda não há informações registadas.</td></tr>';
 
   $('assignmentsRows').innerHTML=ta.data.map(x=>`
     <tr>
       <td>${esc(x.profiles?.full_name||'—')}</td>
       <td>${esc(x.classes?.name||'—')}</td>
       <td>${esc(x.subjects?.name||'—')}</td>
+      <td><button type="button" class="danger" data-delete-table="teacher_assignments" data-delete-id="${esc(x.id)}" data-delete-label="atribuição de ${esc(x.profiles?.full_name||'professor')} à turma ${esc(x.classes?.name||'')}">Remover</button></td>
     </tr>
-  `).join('')||'<tr><td colspan="3">Ainda não existem atribuições.</td></tr>';
+  `).join('')||'<tr><td colspan="4">Ainda não existem atribuições.</td></tr>';
 
+  document.querySelectorAll('[data-delete-table]').forEach(button=>{
+    button.onclick=()=>deleteAdminRecord(
+      button.dataset.deleteTable,
+      button.dataset.deleteId,
+      button.dataset.deleteLabel
+    );
+  });
+
+  document.querySelectorAll('[data-teacher-status]').forEach(button=>{
+    button.onclick=()=>setTeacherEmploymentStatus(
+      button.dataset.teacherStatus,
+      button.dataset.nextStatus
+    );
+  });
+
+  document.querySelectorAll('[data-announcement-edit]').forEach(button=>{
+    button.onclick=()=>editAnnouncement(button.dataset.announcementEdit);
+  });
+  document.querySelectorAll('[data-announcement-toggle]').forEach(button=>{
+    button.onclick=()=>toggleAnnouncement(button.dataset.announcementToggle);
+  });
+  document.querySelectorAll('[data-announcement-delete]').forEach(button=>{
+    button.onclick=()=>deleteAnnouncement(button.dataset.announcementDelete);
+  });
+
+}
+
+async function deleteAdminRecord(table,id,label){
+  if(currentRole!=='admin'){
+    msg('appStatus','Só um administrador pode remover registos.',true);
+    return;
+  }
+  const student=table==='students'?cache.students.find(x=>x.id===id):null;
+  if(student?.profile_id){
+    msg('appStatus','Este aluno tem uma conta associada. O registo não foi apagado.',true);
+    return;
+  }
+  if(!confirm(`Apagar ${label}? Esta acção não pode ser anulada.`))return;
+
+  try{
+    const {error}=await db.from(table).delete().eq('id',id);
+    if(error){
+      if(error.code==='23503'){
+        throw new Error('Este registo tem matrículas, notas, atribuições ou períodos associados. Não foi apagado para preservar o histórico.');
+      }
+      throw error;
+    }
+    await loadAll();
+    msg('appStatus',`${label} apagado.`);
+  }catch(e){
+    msg('appStatus',e.message||'Não foi possível apagar o registo.',true);
+  }
+}
+
+async function setTeacherEmploymentStatus(profileId,status){
+  if(currentRole!=='admin'){
+    msg('appStatus','Só um administrador pode alterar o estado do professor.',true);
+    return;
+  }
+  const teacher=cache.teachers.find(x=>x.profile_id===profileId);
+  if(!teacher)return;
+  const active=status==='active';
+  const name=teacher.profiles?.full_name||teacher.teacher_code;
+  const action=active?'reactivar':'desactivar';
+  if(!confirm(`${active?'Reactivar':'Desactivar'} ${name}? O histórico de notas e atribuições será mantido.`))return;
+  try{
+    const {error}=await db.from('teachers')
+      .update({employment_status:status})
+      .eq('profile_id',profileId);
+    if(error)throw error;
+    await loadAll();
+    msg('appStatus',`Professor ${action==='reactivar'?'reactivado':'desactivado'}.`);
+  }catch(e){
+    msg('appStatus',e.message||'Não foi possível alterar o estado do professor.',true);
+  }
+}
+
+function resetAnnouncementForm(){
+  const form=$('announcementForm');
+  form.reset();
+  form.elements.id.value='';
+  $('announcementSave').textContent='Guardar informação';
+}
+
+function editAnnouncement(id){
+  const item=cache.announcements.find(x=>x.id===id);
+  if(!item)return;
+  const form=$('announcementForm');
+  form.elements.id.value=item.id;
+  form.elements.kind.value=item.kind;
+  form.elements.title.value=item.title;
+  form.elements.event_date.value=item.event_date||'';
+  form.elements.expires_at.value=item.expires_at||'';
+  form.elements.body.value=item.body;
+  form.elements.is_published.checked=item.is_published;
+  $('announcementSave').textContent='Guardar alterações';
+  document.querySelector('.tabs button[data-pane="publicInfo"]').click();
+  $('announcementTitle').focus();
+}
+
+async function toggleAnnouncement(id){
+  const item=cache.announcements.find(x=>x.id===id);
+  if(!item)return;
+  const next=!item.is_published;
+  try{
+    const {error}=await db.from('school_announcements')
+      .update({is_published:next,updated_at:new Date().toISOString()})
+      .eq('id',id);
+    if(error)throw error;
+    await loadAll();
+    msg('appStatus',next?'Informação publicada na página pública.':'Informação retirada da página pública.');
+  }catch(e){
+    msg('appStatus',e.message||'Não foi possível alterar a publicação.',true);
+  }
+}
+
+async function deleteAnnouncement(id){
+  const item=cache.announcements.find(x=>x.id===id);
+  if(!item||!confirm(`Apagar a publicação “${item.title}”?`))return;
+  try{
+    const {error}=await db.from('school_announcements').delete().eq('id',id);
+    if(error)throw error;
+    await loadAll();
+    if($('announcementForm').elements.id.value===id)resetAnnouncementForm();
+    msg('appStatus','Publicação apagada.');
+  }catch(e){
+    msg('appStatus',e.message||'Não foi possível apagar a publicação.',true);
+  }
 }
 
 async function openTeacherAssignment(assignmentId){
@@ -1728,6 +1963,57 @@ $('teacherForm').onsubmit=ev=>{
     }
   })();
 };
+
+$('announcementForm').onsubmit=async ev=>{
+  ev.preventDefault();
+  if(currentRole!=='admin'){
+    msg('appStatus','Só um administrador pode publicar informações.',true);
+    return;
+  }
+  const form=ev.currentTarget;
+  const id=val(form,'id');
+  const existing=cache.announcements.find(x=>x.id===id);
+  const isPublished=form.elements.is_published.checked;
+  const expiresAt=val(form,'expires_at')||null;
+  const today=new Date().toISOString().slice(0,10);
+  if(isPublished&&expiresAt&&expiresAt<today){
+    msg('appStatus','A data de ocultação tem de ser hoje ou uma data futura.',true);
+    return;
+  }
+
+  const payload={
+    title:val(form,'title'),
+    body:val(form,'body'),
+    kind:val(form,'kind'),
+    event_date:val(form,'event_date')||null,
+    expires_at:expiresAt,
+    is_published:isPublished,
+    updated_at:new Date().toISOString(),
+    created_by:existing?.created_by||currentUser.id
+  };
+  if(!existing||(!existing.is_published&&isPublished)){
+    payload.published_at=new Date().toISOString();
+  }
+
+  const save=$('announcementSave');
+  save.disabled=true;
+  try{
+    const result=id
+      ?await db.from('school_announcements').update(payload).eq('id',id)
+      :await db.from('school_announcements').insert(payload);
+    if(result.error)throw result.error;
+    resetAnnouncementForm();
+    await loadAll();
+    msg('appStatus',isPublished?'Informação publicada.':'Rascunho guardado.');
+  }catch(e){
+    msg('appStatus',e.message||'Não foi possível guardar a informação.',true);
+  }finally{
+    save.disabled=false;
+  }
+};
+
+$('announcementCancel').onclick=resetAnnouncementForm;
+$('reloadAnnouncements').onclick=()=>loadAll().catch(e=>msg('appStatus',e.message,true));
 
 $('teacherAssignmentForm').onsubmit=ev=>{
   ev.preventDefault();
