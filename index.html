@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESMLG Mupaculane | Acesso</title>
 <link rel="icon" href="./icons/esmlg.svg">
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -28,6 +29,7 @@ h1{font-size:22px;margin:12px 0}
  background:#f7f9fc;color:#18345c;font-weight:bold;cursor:pointer
 }
 .access button:hover{background:#e7effb}
+.access button:focus{outline:2px solid #17477e}
 form{display:none;text-align:left}
 label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}
 input{
@@ -43,81 +45,168 @@ input{
 footer{font-size:12px;color:#8792a3;margin-top:25px}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <img class="logo" src="./icons/esmlg.svg" alt="Logotipo ESMLG">
+
 <h1>Escola Secundária Maria da Luz Guebuza de Mupaculane</h1>
 <p class="subtitle">Portal Escolar — Área de acesso</p>
 
 <div class="access">
-<button onclick="showLogin('Administrador')">Administração</button>
-<button onclick="showLogin('Professor')">Professores</button>
-<button onclick="showLogin('Aluno')">Alunos</button>
-<button onclick="showLogin('Encarregado')">Encarregados</button>
+<button type="button" data-profile="Administrador">Administração</button>
+<button type="button" data-profile="Professor">Professores</button>
+<button type="button" data-profile="Aluno">Alunos</button>
+<button type="button" data-profile="Encarregado">Encarregados</button>
 </div>
 
 <form id="loginForm">
 <h3 id="loginTitle">Entrar no portal</h3>
+
 <label for="email">Email</label>
-<input id="email" type="email" required>
+<input id="email" type="email" autocomplete="username" required>
+
 <label for="password">Palavra-passe</label>
-<input id="password" type="password" required>
-<button class="submit" type="submit">Entrar</button>
+<input id="password" type="password" autocomplete="current-password" required>
+
+<button class="submit" id="submitButton" type="submit">Entrar</button>
 </form>
 
-<p id="message"></p>
+<p id="message" role="status" aria-live="polite"></p>
+
 <footer>ESMLG Mupaculane · Portal Escolar</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const supabase = window.supabase.createClient(
- "https://zmogodizkowedvxfauht.supabase.co",
- "sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3"
-);
+document.addEventListener("DOMContentLoaded", () => {
 
-function showLogin(profile){
- document.getElementById("loginForm").style.display="block";
- document.getElementById("loginTitle").textContent="Acesso: "+profile;
- document.getElementById("message").textContent="";
-}
+ const loginForm = document.getElementById("loginForm");
+ const loginTitle = document.getElementById("loginTitle");
+ const message = document.getElementById("message");
+ const emailInput = document.getElementById("email");
+ const passwordInput = document.getElementById("password");
+ const submitButton = document.getElementById("submitButton");
 
-document.getElementById("loginForm").addEventListener("submit",async(e)=>{
- e.preventDefault();
- const message=document.getElementById("message");
- message.textContent="A verificar os dados...";
+ let selectedProfile = null;
 
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ // Verificar carregamento da biblioteca
+ if (!window.supabase) {
+   message.textContent = "Erro ao carregar o sistema de acesso. Actualize a página.";
+   return;
+ }
 
- const {data,error}=await supabase.auth.signInWithPassword({
-  email,password
+ // Criar ligação ao Supabase
+ const supabaseClient = window.supabase.createClient(
+   "https://zmogodizkowedvxfauht.supabase.co",
+   "sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3"
+ );
+
+ // Funcionamento dos quatro botões
+ document.querySelectorAll(".access button").forEach(button => {
+
+   button.addEventListener("click", () => {
+
+     selectedProfile = button.dataset.profile;
+
+     message.textContent = "";
+
+     if (selectedProfile === "Aluno" ||
+         selectedProfile === "Encarregado") {
+
+       loginForm.style.display = "none";
+       message.textContent =
+         "Esta área não possui contas individuais. Contacte a administração da escola.";
+       return;
+     }
+
+     loginForm.style.display = "block";
+     loginTitle.textContent = "Acesso: " + selectedProfile;
+
+     emailInput.value = "";
+     passwordInput.value = "";
+
+     loginForm.scrollIntoView({
+       behavior: "smooth",
+       block: "nearest"
+     });
+
+     emailInput.focus();
+   });
+
  });
 
- if(error){
-  message.textContent="Email ou palavra-passe incorrectos.";
-  return;
- }
+ // Processamento do login
+ loginForm.addEventListener("submit", async (event) => {
 
- const {data:profile,error:profileError}=await supabase
-  .from("profiles")
-  .select("role")
-  .eq("id",data.user.id)
-  .single();
+   event.preventDefault();
 
- if(profileError || !profile){
-  await supabase.auth.signOut();
-  message.textContent="Não foi possível identificar o perfil.";
-  return;
- }
+   if (!selectedProfile) {
+     message.textContent = "Seleccione primeiro a área de acesso.";
+     return;
+   }
 
- if(profile.role==="admin"){
-  window.location.href="painel.html";
- }else{
-  await supabase.auth.signOut();
-  message.textContent="A área deste perfil ainda está em preparação.";
- }
+   message.textContent = "A verificar os dados...";
+   submitButton.disabled = true;
+
+   try {
+
+     const email = emailInput.value.trim();
+     const password = passwordInput.value;
+
+     const { data, error } =
+       await supabaseClient.auth.signInWithPassword({
+         email,
+         password
+       });
+
+     if (error) {
+       message.textContent = "Email ou palavra-passe incorrectos.";
+       return;
+     }
+
+     const { data: profile, error: profileError } =
+       await supabaseClient
+         .from("profiles")
+         .select("role")
+         .eq("id", data.user.id)
+         .single();
+
+     if (profileError || !profile) {
+       await supabaseClient.auth.signOut();
+       message.textContent = "Não foi possível identificar o perfil.";
+       return;
+     }
+
+     const expectedRole =
+       selectedProfile === "Administrador" ? "admin" : "teacher";
+
+     if (profile.role !== expectedRole) {
+       await supabaseClient.auth.signOut();
+       message.textContent =
+         "Esta conta não tem autorização para esta área.";
+       return;
+     }
+
+     // Encaminhar utilizador autorizado
+     window.location.href = "painel.html";
+
+   } catch (error) {
+
+     console.error(error);
+     message.textContent =
+       "Não foi possível ligar ao servidor. Tente novamente.";
+
+   } finally {
+     submitButton.disabled = false;
+   }
+
+ });
+
 });
 </script>
 </body>
 </html>
+```
