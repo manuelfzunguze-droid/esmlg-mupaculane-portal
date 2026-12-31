@@ -1,79 +1,146 @@
-```html
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ESMLG Mupaculane | Acesso</title>
-<link rel="icon" href="./icons/esmlg.svg">
+<title>ESMLG Mupaculane | Portal Escolar</title>
+
+<link rel="icon" type="image/png" href="./icons/esmlg.png">
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;min-height:100vh;display:flex;align-items:center;
- justify-content:center;background:#eef2f7;
- font-family:Arial,sans-serif;color:#18345c;padding:20px
+* {
+  box-sizing: border-box;
 }
 
-.container{
- width:100%;max-width:480px;background:white;padding:30px;
- border-radius:16px;box-shadow:0 8px 30px #0001;text-align:center
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2f7;
+  font-family: Arial, sans-serif;
+  color: #18345c;
+  padding: 20px;
 }
 
-.logo{width:85px;height:85px;object-fit:contain}
-
-h1{font-size:22px;margin:12px 0}
-
-.subtitle{color:#64748b;font-size:14px;margin-bottom:25px}
-
-.access{
- display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #0001;
+  text-align: center;
 }
 
-.access button{
- padding:15px 8px;border:1px solid #d7dfeb;border-radius:9px;
- background:#f7f9fc;color:#18345c;font-weight:bold;cursor:pointer
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
 }
 
-.access button:hover{background:#e7effb}
-
-.access button:focus{outline:2px solid #17477e}
-
-.login-form{
- display:none;
- text-align:left;
- margin-top:15px
+h1 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 12px 0;
 }
 
-.login-form.open{display:block}
-
-label{
- display:block;margin:13px 0 6px;font-weight:bold;font-size:14px
+.subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 25px;
 }
 
-input{
- width:100%;padding:12px;border:1px solid #cbd5e1;
- border-radius:8px;font-size:15px
+.access {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
-.submit{
- width:100%;margin-top:20px;padding:13px;border:0;
- border-radius:8px;background:#17477e;color:white;
- font-weight:bold;font-size:15px;cursor:pointer
+.access button {
+  padding: 15px 8px;
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+  background: #f7f9fc;
+  color: #18345c;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.submit:disabled{opacity:.6;cursor:wait}
-
-#message{
- font-size:14px;margin-top:15px;color:#b42318
+.access button:hover {
+  background: #e7effb;
 }
 
-footer{font-size:12px;color:#8792a3;margin-top:25px}
+.access button:focus {
+  outline: 2px solid #17477e;
+}
 
-@media(max-width:380px){
- .container{padding:20px}
- .access{grid-template-columns:1fr}
+.login-form {
+  display: none;
+  text-align: left;
+  margin-top: 15px;
+}
+
+.login-form.open {
+  display: block;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #17477e;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#message {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #b42318;
+}
+
+footer {
+  font-size: 12px;
+  color: #8792a3;
+  margin-top: 25px;
+}
+
+@media(max-width:380px) {
+  .container {
+    padding: 20px;
+  }
+
+  .access {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -82,60 +149,81 @@ footer{font-size:12px;color:#8792a3;margin-top:25px}
 
 <div class="container">
 
-<img class="logo" src="./icons/esmlg.svg" alt="Logotipo ESMLG">
+  <img
+    class="logo"
+    src="./icons/esmlg.png"
+    alt="Logotipo oficial da ESMLG"
+  >
 
-<h1>Escola Secundária Maria da Luz Guebuza de Mupaculane</h1>
+  <h1>
+    Escola Secundária Maria da Luz Guebuza de Mupaculane
+  </h1>
 
-<p class="subtitle">Portal Escolar — Área de acesso</p>
+  <p class="subtitle">
+    Portal Escolar — Área de acesso
+  </p>
 
-<div class="access">
+  <div class="access">
 
-<button type="button" data-profile="Administrador">
-Administração
-</button>
+    <button type="button" data-profile="Administrador">
+      Administração
+    </button>
 
-<button type="button" data-profile="Professor">
-Professores
-</button>
+    <button type="button" data-profile="Professor">
+      Professores
+    </button>
 
-<button type="button" data-profile="Aluno">
-Alunos
-</button>
+    <button type="button" data-profile="Aluno">
+      Alunos
+    </button>
 
-<button type="button" data-profile="Encarregado">
-Encarregados
-</button>
+    <button type="button" data-profile="Encarregado">
+      Encarregados
+    </button>
 
-</div>
+  </div>
 
-<form id="loginForm" class="login-form">
+  <form id="loginForm" class="login-form">
 
-<h3 id="loginTitle">Entrar no portal</h3>
+    <h3 id="loginTitle">Entrar no portal</h3>
 
-<label for="email">Email</label>
-<input id="email" type="email" autocomplete="username" required>
+    <label for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      autocomplete="username"
+      required
+    >
 
-<label for="password">Palavra-passe</label>
-<input id="password" type="password" autocomplete="current-password" required>
+    <label for="password">Palavra-passe</label>
+    <input
+      id="password"
+      type="password"
+      autocomplete="current-password"
+      required
+    >
 
-<button class="submit" id="submitButton" type="submit">
-Entrar
-</button>
+    <button
+      class="submit"
+      id="submitButton"
+      type="submit"
+    >
+      Entrar
+    </button>
 
-</form>
+  </form>
 
-<p id="message" role="status" aria-live="polite"></p>
+  <p id="message" role="status" aria-live="polite"></p>
 
-<footer>ESMLG Mupaculane · Portal Escolar</footer>
+  <footer>
+    ESMLG Mupaculane · Portal Escolar
+  </footer>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
-// ELEMENTOS DA PÁGINA
-
 const loginForm = document.getElementById("loginForm");
 const loginTitle = document.getElementById("loginTitle");
 const message = document.getElementById("message");
@@ -145,137 +233,151 @@ const submitButton = document.getElementById("submitButton");
 
 let selectedProfile = null;
 
-// BOTÕES DE ACESSO
-// Funcionam independentemente do Supabase.
+const supabaseUrl =
+  "https://zmogodizkowedvxfauht.supabase.co";
+
+const supabaseKey =
+  "sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3";
+
+let client = null;
+
+if (window.supabase) {
+  client = window.supabase.createClient(
+    supabaseUrl,
+    supabaseKey
+  );
+}
+
+// SELECÇÃO DA ÁREA DE ACESSO
 
 document.querySelectorAll(".access button").forEach(button => {
 
- button.addEventListener("click", function(){
+  button.addEventListener("click", function() {
 
-   selectedProfile = this.dataset.profile;
+    selectedProfile = this.dataset.profile;
+    message.textContent = "";
 
-   message.textContent = "";
+    if (
+      selectedProfile === "Aluno" ||
+      selectedProfile === "Encarregado"
+    ) {
 
-   if(selectedProfile === "Aluno" ||
-      selectedProfile === "Encarregado"){
+      loginForm.classList.remove("open");
 
-     loginForm.classList.remove("open");
+      message.textContent =
+        "Esta área não possui contas individuais. Contacte a administração da escola.";
 
-     message.textContent =
-       "Esta área não possui contas individuais. Contacte a administração da escola.";
+      return;
+    }
 
-     return;
-   }
+    loginTitle.textContent =
+      "Acesso: " + selectedProfile;
 
-   loginTitle.textContent = "Acesso: " + selectedProfile;
+    loginForm.reset();
+    loginForm.classList.add("open");
 
-   loginForm.reset();
+    loginForm.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
 
-   loginForm.classList.add("open");
+    emailInput.focus();
 
-   loginForm.scrollIntoView({
-     behavior:"smooth",
-     block:"nearest"
-   });
-
-   emailInput.focus();
-
- });
-
-});
-
-// PROCESSAMENTO DO LOGIN
-
-loginForm.addEventListener("submit", async function(event){
-
- event.preventDefault();
-
- if(!selectedProfile){
-   message.textContent = "Seleccione uma área de acesso.";
-   return;
- }
-
- // Verificar se a biblioteca Supabase carregou.
-
- if(!window.supabase){
-   message.textContent =
-     "A ligação ao sistema não foi carregada. Verifique a Internet e tente novamente.";
-   return;
- }
-
- submitButton.disabled = true;
- message.textContent = "A verificar os dados...";
-
- let client;
-
- try{
-
-   client = window.supabase.createClient(
-     "https://zmogodizkowedvxfauht.supabase.co",
-     "sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3"
-   );
-
-   const {data,error} = await client.auth.signInWithPassword({
-
-     email: emailInput.value.trim(),
-     password: passwordInput.value
-
-   });
-
-   if(error){
-     message.textContent = "Email ou palavra-passe incorrectos.";
-     return;
-   }
-
-   const {data:profile,error:profileError} = await client
-     .from("profiles")
-     .select("role")
-     .eq("id",data.user.id)
-     .single();
-
-   if(profileError || !profile){
-
-     await client.auth.signOut();
-
-     message.textContent = "Não foi possível identificar o perfil.";
-
-     return;
-   }
-
-   const expectedRole =
-     selectedProfile === "Administrador" ? "admin" : "teacher";
-
-   if(profile.role !== expectedRole){
-
-     await client.auth.signOut();
-
-     message.textContent =
-       "Esta conta não está autorizada para esta área.";
-
-     return;
-   }
-
-   message.textContent = "Acesso autorizado. A abrir o painel...";
-
-   window.location.href = "./painel.html";
-
- }catch(error){
-
-   console.error("Erro de acesso:",error);
-
-   message.textContent =
-     "Falha na ligação ao servidor. Tente novamente.";
-
- }finally{
-
-   submitButton.disabled = false;
-
- }
+  });
 
 });
 
+// AUTENTICAÇÃO
+
+loginForm.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  if (!selectedProfile) {
+    message.textContent =
+      "Seleccione uma área de acesso.";
+    return;
+  }
+
+  if (!client) {
+    message.textContent =
+      "Não foi possível carregar a ligação ao servidor. Verifique a Internet.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  message.textContent = "A verificar os dados...";
+
+  try {
+
+    const { data, error } =
+      await client.auth.signInWithPassword({
+
+        email: emailInput.value.trim(),
+        password: passwordInput.value
+
+      });
+
+    if (error) {
+      message.textContent =
+        "Email ou palavra-passe incorrectos.";
+      return;
+    }
+
+    const {
+      data: profile,
+      error: profileError
+    } = await client
+      .from("profiles")
+      .select("role")
+      .eq("id", data.user.id)
+      .single();
+
+    if (profileError || !profile) {
+
+      await client.auth.signOut();
+
+      message.textContent =
+        "Não foi possível identificar o perfil desta conta.";
+
+      return;
+    }
+
+    const expectedRole =
+      selectedProfile === "Administrador"
+        ? "admin"
+        : "teacher";
+
+    if (profile.role !== expectedRole) {
+
+      await client.auth.signOut();
+
+      message.textContent =
+        "Esta conta não está autorizada para esta área.";
+
+      return;
+    }
+
+    message.textContent =
+      "Acesso autorizado. A abrir o painel...";
+
+    window.location.href = "./painel.html";
+
+  } catch (error) {
+
+    console.error("Erro de acesso:", error);
+
+    message.textContent =
+      "Falha na ligação ao servidor. Tente novamente.";
+
+  } finally {
+
+    submitButton.disabled = false;
+
+  }
+
+});
 </script>
 
 </body>
 </html>
-```
