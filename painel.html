@@ -774,20 +774,23 @@ th {
   <div class="card">
     <h2>Registar professor</h2>
     <p class="hint">
-      O professor deve ter primeiro uma conta criada no Supabase Auth e um perfil
-      com a função <b>teacher</b>. Esta secção associa esse perfil ao registo profissional;
-      não cria palavras-passe nem contas de autenticação.
+      Preencha os dados do professor. O portal cria o acesso, envia um convite por email
+      para definir a palavra-passe e guarda o registo profissional.
     </p>
     <form id="teacherForm" class="grid">
       <div class="field">
-        <label for="teacherProfile">Perfil do professor</label>
-        <select name="profile_id" id="teacherProfile" required></select>
+        <label for="teacherName">Nome completo</label>
+        <input name="full_name" id="teacherName" required maxlength="160" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="teacherEmail">Email</label>
+        <input name="email" id="teacherEmail" type="email" required maxlength="254" autocomplete="email">
       </div>
       <div class="field">
         <label for="teacherSpecialization">Especialização / área</label>
-        <input name="specialization" id="teacherSpecialization" maxlength="120" placeholder="Ex.: Língua Inglesa">
+        <input name="specialization" id="teacherSpecialization" required maxlength="120" placeholder="Ex.: Ensino de Inglês">
       </div>
-      <div><button class="primary">Registar professor</button></div>
+      <div><button class="primary" type="submit">Registar e enviar convite</button></div>
     </form>
   </div>
 
@@ -876,7 +879,6 @@ let cache={
   enrollments:[],
   requests:[],
   teachers:[],
-  teacherProfiles:[],
   assignments:[],
   periods:[]
 };
@@ -934,7 +936,7 @@ async function readProfile(session){
 async function loadAll(){
 
   const [
-    y,c,s,st,e,g,rq,tp,t,ta,pr
+    y,c,s,st,e,g,rq,t,ta,pr
   ]=await Promise.all([
 
     db.from('academic_years')
@@ -965,11 +967,6 @@ async function loadAll(){
       .select('*')
       .order('created_at',{ascending:false}),
 
-    db.from('profiles')
-      .select('id,full_name,email')
-      .eq('role','teacher')
-      .order('full_name'),
-
     db.from('teachers')
       .select('profile_id,teacher_code,specialization,employment_status,profiles(full_name,email)')
       .order('teacher_code'),
@@ -984,7 +981,7 @@ async function loadAll(){
 
   ]);
 
-  for(const r of [y,c,s,st,e,g,rq,tp,t,ta,pr]){
+  for(const r of [y,c,s,st,e,g,rq,t,ta,pr]){
     if(r.error)throw r.error;
   }
 
@@ -995,7 +992,6 @@ async function loadAll(){
     students:st.data,
     enrollments:e.data,
     requests:rq.data,
-    teacherProfiles:tp.data,
     teachers:t.data,
     assignments:ta.data,
     periods:pr.data
@@ -1200,14 +1196,6 @@ async function loadAll(){
   $('periodYear').innerHTML=opt(y.data,x=>x.name);
   $('periodClass').innerHTML=opt(c.data,x=>x.name);
   $('periodSubject').innerHTML=opt(s.data,x=>x.name);
-
-  const registered=new Set(t.data.map(x=>x.profile_id));
-  const availableProfiles=tp.data.filter(x=>!registered.has(x.id));
-
-  $('teacherProfile').innerHTML=opt(
-    availableProfiles,
-    x=>(x.full_name||'Sem nome')+' · '+(x.email||'sem email')
-  );
 
   $('assignmentTeacher').innerHTML=opt(
     t.data.filter(x=>x.employment_status==='active'),
@@ -1698,16 +1686,47 @@ $('gradeForm').onsubmit=ev=>{
 $('teacherForm').onsubmit=ev=>{
   ev.preventDefault();
   const f=ev.currentTarget;
+  const submit=f.querySelector('button[type="submit"]');
 
-  formInsert(
-    f,
-    'teachers',
-    f=>({
-      profile_id:val(f,'profile_id'),
-      specialization:val(f,'specialization')||null
-    }),
-    'Professor registado. O código profissional foi atribuído automaticamente.'
-  );
+  if(currentRole!=='admin'){
+    msg('appStatus','Só um administrador pode registar professores.',true);
+    return;
+  }
+
+  submit.disabled=true;
+  submit.textContent='A registar…';
+
+  (async()=>{
+    try{
+      const {data,error}=await db.functions.invoke('register-teacher',{
+        body:{
+          full_name:val(f,'full_name'),
+          email:val(f,'email'),
+          specialization:val(f,'specialization')
+        }
+      });
+
+      if(error){
+        let detail=error.message||'Não foi possível registar o professor.';
+        try{
+          const body=await error.context?.json();
+          if(body?.error)detail=body.error;
+        }catch{}
+        throw new Error(detail);
+      }
+
+      f.reset();
+      await loadAll();
+      msg('appStatus',data?.invitation_sent
+        ? `Professor registado (${data.teacher_code}). O convite foi enviado para ${data.email}.`
+        : `Professor registado (${data.teacher_code}). Foi usada a conta existente.`);
+    }catch(e){
+      msg('appStatus',e.message||'Não foi possível registar o professor.',true);
+    }finally{
+      submit.disabled=false;
+      submit.textContent='Registar e enviar convite';
+    }
+  })();
 };
 
 $('teacherAssignmentForm').onsubmit=ev=>{

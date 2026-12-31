@@ -1,0 +1,4 @@
+[functions.register-teacher]
+# The function verifies the caller's access token and administrator role itself.
+# This supports the project's publishable API key while protecting the service key.
+verify_jwt = false

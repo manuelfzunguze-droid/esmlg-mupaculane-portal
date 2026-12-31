@@ -1,4 +1,4 @@
-const CACHE_NAME = 'esmlg-portal-v2';
+const CACHE_NAME = 'esmlg-portal-v3';
 const APP_FILES = ['./', './index.html', './painel.html', './app.js', './manifest.webmanifest', './icons/esmlg.svg'];
 
 self.addEventListener('install', (event) => {
