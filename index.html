@@ -1,127 +1,123 @@
-<!doctype html>
-<html lang="pt-MZ">
+
+<!DOCTYPE html>
+<html lang="pt">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12366d">
-<meta name="description" content="Portal oficial de informação e serviços da Escola Secundária Maria da Luz Guebuza de Mupaculane, em Massinga, Inhambane.">
-<title>ESMLG Mupaculane | Portal Escolar</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/esmlg.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESMLG Mupaculane | Acesso</title>
+<link rel="icon" href="./icons/esmlg.svg">
 <style>
-:root{--navy:#12366d;--blue:#1d4f91;--green:#17824e;--ink:#18263c;--muted:#5d6b80;--bg:#f4f7fb;--line:#dfe6ef;--white:#fff;--gold:#e6b84b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.container{width:min(1120px,calc(100% - 40px));margin:auto}
-.topline{background:var(--navy);color:#eaf1ff;font-size:13px;padding:7px 0}.topline .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:16px;padding:20px 0}.brand img{width:68px;height:68px;object-fit:contain}.brand h1{font-size:clamp(19px,3vw,27px);line-height:1.2;color:var(--navy);margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:14px}
-nav{background:#fff;border-top:1px solid #eef1f5}.navlinks{display:flex;gap:22px;align-items:center;min-height:52px;flex-wrap:wrap}.navlinks a{font-size:14px;font-weight:700;color:#34445e}.navlinks .admin{margin-left:auto;color:var(--green)}
-.hero{background:linear-gradient(115deg,#102f62 0%,#1b5594 65%,#18764e 100%);color:white;padding:76px 0 70px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff25;border-radius:50%;right:-90px;top:-140px;box-shadow:0 0 0 38px #ffffff0b,0 0 0 80px #ffffff08}.hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#d7e8ff}.hero h2{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:12px 0 18px}.hero p{font-size:18px;max-width:690px;color:#e5efff;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:9px;font-weight:800;background:#fff;color:var(--navy);border:1px solid #fff}.btn.secondary{background:transparent;color:#fff;border-color:#ffffffa6}.btn.green{background:var(--green);border-color:var(--green);color:#fff}
-section{padding:58px 0}.section-head{max-width:720px;margin-bottom:26px}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:850}.section-head h2{font-size:clamp(25px,3vw,34px);line-height:1.2;color:var(--navy);margin:7px 0 10px}.section-head p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 8px 24px #19365b08}.card h3{color:var(--navy);font-size:18px;margin:0 0 8px}.card p{color:var(--muted);margin:0}.icon{width:42px;height:42px;border-radius:12px;background:#eaf1fb;display:grid;place-items:center;font-size:21px;margin-bottom:15px}
-.about{background:#fff}.about-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.about-panel{background:#edf4fb;border-left:4px solid var(--green);border-radius:12px;padding:24px}.about-panel strong{color:var(--navy);display:block;margin-bottom:8px}.about-panel p{margin:0;color:var(--muted)}
-.enrol{background:#edf3f9}.form-card{max-width:820px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px;box-shadow:0 10px 30px #17365b0b}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field label{display:block;font-weight:750;font-size:14px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit}.field input:focus,.field select:focus{outline:3px solid #1d4f9122;border-color:var(--blue)}.consent{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:13px;margin:17px 0}.consent input{margin-top:5px}.notice{font-size:13px;color:#5a4a21;background:#fff8e5;border:1px solid #f0dfa9;padding:13px 15px;border-radius:10px;margin:15px 0}.result{margin-top:14px;padding:13px;border-radius:9px;background:#eaf6ee;color:#155c36}.result.err{background:#fff0f0;color:#922}.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-.news{background:#fff}.news-box{border:1px dashed #c7d2e0;border-radius:13px;padding:24px;color:var(--muted);background:#fbfcfe}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.contact-card h3{margin:0 0 8px;color:var(--navy)}.contact-card p{margin:4px 0;color:var(--muted)}
-footer{background:#102b55;color:#dce8f8;padding:28px 0}footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{font-size:17px}footer p{margin:4px 0;color:#c0d0e5;font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.about-layout,.contact-grid{grid-template-columns:1fr}.navlinks{gap:12px;padding:12px 0}.navlinks .admin{margin-left:0}.hero{padding:56px 0}.form-grid{grid-template-columns:1fr}.brand img{width:55px;height:55px}}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;background:#eef2f7;
+ font-family:Arial,sans-serif;color:#18345c;padding:20px
+}
+.container{
+ width:100%;max-width:480px;background:white;padding:30px;
+ border-radius:16px;box-shadow:0 8px 30px #0001;text-align:center
+}
+.logo{width:85px;height:85px;object-fit:contain}
+h1{font-size:22px;margin:12px 0}
+.subtitle{color:#64748b;font-size:14px;margin-bottom:25px}
+.access{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px
+}
+.access button{
+ padding:15px 8px;border:1px solid #d7dfeb;border-radius:9px;
+ background:#f7f9fc;color:#18345c;font-weight:bold;cursor:pointer
+}
+.access button:hover{background:#e7effb}
+form{display:none;text-align:left}
+label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}
+input{
+ width:100%;padding:12px;border:1px solid #cbd5e1;
+ border-radius:8px;font-size:15px
+}
+.submit{
+ width:100%;margin-top:20px;padding:13px;border:0;
+ border-radius:8px;background:#17477e;color:white;
+ font-weight:bold;font-size:15px;cursor:pointer
+}
+#message{font-size:14px;margin-top:15px;color:#b42318}
+footer{font-size:12px;color:#8792a3;margin-top:25px}
 </style>
 </head>
 <body>
-<div class="topline"><div class="container"><span>Massinga · Inhambane · Moçambique</span><span>Educação · Disciplina · Sucesso</span></div></div>
-<header>
-  <div class="container brand">
-    <img src="./icons/esmlg.svg" alt="Símbolo da ESMLG">
-    <div><h1>Escola Secundária Maria da Luz Guebuza de Mupaculane</h1><p>Portal Escolar · Informação e serviços da comunidade educativa</p></div>
-  </div>
-  <nav aria-label="Menu principal"><div class="container navlinks">
-    <a href="#inicio">Início</a><a href="#escola">A Escola</a><a href="#servicos">Serviços</a><a href="#matriculas">Pedidos de matrícula</a><a href="#avisos">Avisos</a><a href="#contactos">Contactos</a><a class="admin" href="painel.html">Área administrativa →</a>
-  </div></nav>
-</header>
-<main>
-<section class="hero" id="inicio"><div class="container hero-inner">
-  <div class="eyebrow">Portal da comunidade escolar</div>
-  <h2>Conhecimento que abre caminhos.</h2>
-  <p>Um espaço de informação e ligação entre alunos, professores, encarregados de educação e a direcção da Escola Secundária Maria da Luz Guebuza de Mupaculane.</p>
-  <div class="actions"><a class="btn green" href="#matriculas">Pedido de matrícula</a><a class="btn secondary" href="#escola">Conhecer a escola</a></div>
-</div></section>
-<section class="about" id="escola"><div class="container about-layout">
-  <div><div class="section-head"><div class="kicker">A nossa escola</div><h2>Educação, responsabilidade e futuro.</h2><p>A Escola Secundária Maria da Luz Guebuza de Mupaculane está situada em Massinga, na província de Inhambane. Este portal reúne informação institucional e facilita o contacto com os serviços escolares.</p></div></div>
-  <div class="about-panel"><strong>Informação institucional</strong><p>Os comunicados, calendários e orientações oficiais serão publicados neste espaço após validação pela direcção da escola.</p></div>
-</div></section>
-<section id="servicos"><div class="container"><div class="section-head"><div class="kicker">Acesso e informação</div><h2>Serviços escolares</h2><p>Consulte os serviços disponíveis no portal e aceda à área reservada quando tiver autorização.</p></div>
-  <div class="grid">
-    <article class="card"><div class="icon">📝</div><h3>Pedidos de matrícula</h3><p>Envie um pedido inicial de contacto sobre matrícula. O envio não representa confirmação de vaga nem matrícula concluída.</p></article>
-    <article class="card"><div class="icon">👩‍🏫</div><h3>Área administrativa</h3><p>Área reservada para utilizadores autorizados, destinada à gestão de anos lectivos, turmas, alunos e disciplinas.</p><p style="margin-top:13px"><a href="painel.html">Aceder ao painel →</a></p></article>
-    <article class="card"><div class="icon">📊</div><h3>Classificações e pautas</h3><p>As classificações são geridas na área administrativa. A consulta pública de pautas será disponibilizada apenas quando estiver preparada e autorizada.</p></article>
-  </div>
-</div></section>
-<section class="enrol" id="matriculas"><div class="container"><div class="section-head"><div class="kicker">Candidaturas e informação</div><h2>Pedido de contacto para matrícula</h2><p>Preencha os dados essenciais. A escola poderá utilizar o contacto indicado para dar seguimento ao pedido.</p></div>
-  <div class="form-card">
-    <div class="notice"><strong>Importante:</strong> este formulário regista um pedido de contacto, não confirma matrícula nem garante vaga. A documentação e a decisão final serão tratadas directamente com a escola.</div>
-    <form id="matriculaForm">
-      <div class="form-grid">
-        <div class="field"><label for="student_name">Nome completo do aluno *</label><input id="student_name" name="student_name" maxlength="120" autocomplete="off" required></div>
-        <div class="field"><label for="intended_class">Classe pretendida *</label><select id="intended_class" name="intended_class" required><option value="">Seleccione a classe</option><option>7.ª</option><option>8.ª</option><option>9.ª</option><option>10.ª</option><option>11.ª</option><option>12.ª</option></select></div>
-        <div class="field"><label for="guardian_name">Nome do encarregado *</label><input id="guardian_name" name="guardian_name" maxlength="120" required></div>
-        <div class="field"><label for="guardian_phone">Telefone do encarregado *</label><input id="guardian_phone" name="guardian_phone" type="tel" inputmode="tel" maxlength="30" placeholder="Ex.: 8x xxx xxxx" required></div>
-        <div class="field"><label for="previous_school">Escola de proveniência (opcional)</label><input id="previous_school" name="previous_school" maxlength="140"></div>
-        <div class="hp" aria-hidden="true"><label for="website">Não preencher</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      </div>
-      <label class="consent"><input type="checkbox" id="consent" required><span>Confirmo que os dados fornecidos são verdadeiros e autorizo a escola a utilizá-los exclusivamente para responder a este pedido.</span></label>
-      <button class="btn green" id="submitRequest" type="submit">Enviar pedido</button>
-      <div id="formResult" aria-live="polite"></div>
-    </form>
-  </div>
-</div></section>
-<section class="news" id="avisos"><div class="container"><div class="section-head"><div class="kicker">Comunicação escolar</div><h2>Notícias e avisos</h2><p>Consulte aqui os comunicados validados pela direcção.</p></div>
-  <div class="news-box">Ainda não há comunicados publicados. As datas do calendário escolar, exames e reuniões serão divulgadas neste espaço quando forem confirmadas oficialmente.</div>
-</div></section>
-<section id="contactos"><div class="container"><div class="section-head"><div class="kicker">Onde estamos</div><h2>Contactos da escola</h2><p>Para informações presenciais, dirija-se à escola.</p></div>
-  <div class="contact-grid"><div class="contact-card"><h3>Escola Secundária Maria da Luz Guebuza de Mupaculane</h3><p>Massinga, província de Inhambane</p><p>Moçambique</p></div><div class="contact-card"><h3>Contactos institucionais</h3><p>Telefone e endereço electrónico: a publicar após confirmação pela direcção.</p><p>Não utilize contactos não confirmados para enviar documentos escolares.</p></div></div>
-</div></section>
-</main>
-<footer><div class="container foot"><div><strong>ESMLG Mupaculane</strong><p>Educação · Disciplina · Sucesso</p></div><p>Portal escolar · Massinga, Inhambane</p></div></footer>
+<div class="container">
+<img class="logo" src="./icons/esmlg.svg" alt="Logotipo ESMLG">
+<h1>Escola Secundária Maria da Luz Guebuza de Mupaculane</h1>
+<p class="subtitle">Portal Escolar — Área de acesso</p>
+
+<div class="access">
+<button onclick="showLogin('Administrador')">Administração</button>
+<button onclick="showLogin('Professor')">Professores</button>
+<button onclick="showLogin('Aluno')">Alunos</button>
+<button onclick="showLogin('Encarregado')">Encarregados</button>
+</div>
+
+<form id="loginForm">
+<h3 id="loginTitle">Entrar no portal</h3>
+<label for="email">Email</label>
+<input id="email" type="email" required>
+<label for="password">Palavra-passe</label>
+<input id="password" type="password" required>
+<button class="submit" type="submit">Entrar</button>
+</form>
+
+<p id="message"></p>
+<footer>ESMLG Mupaculane · Portal Escolar</footer>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(() => {
-  const SUPABASE_URL = 'https://zmogodizkowedvxfauht.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3';
-  const form = document.getElementById('matriculaForm');
-  const result = document.getElementById('formResult');
-  const button = document.getElementById('submitRequest');
-  const show = (message, error=false) => {
-    result.className = 'result' + (error ? ' err' : '');
-    result.textContent = message;
-  };
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    if (document.getElementById('website').value) return;
-    button.disabled = true;
-    button.textContent = 'A enviar…';
-    try {
-      if (!window.supabase) throw new Error('O serviço de pedidos está temporariamente indisponível. Tente novamente mais tarde.');
-      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-      const payload = {
-        student_name: document.getElementById('student_name').value.trim(),
-        intended_class: document.getElementById('intended_class').value,
-        guardian_name: document.getElementById('guardian_name').value.trim(),
-        guardian_phone: document.getElementById('guardian_phone').value.trim(),
-        previous_school: document.getElementById('previous_school').value.trim() || null,
-        status: 'pending'
-      };
-      const { error } = await db.from('enrollment_requests').insert(payload);
-      if (error) throw error;
-      form.reset();
-      show('Pedido recebido. A escola deverá analisar o pedido e contactar o encarregado. Este registo ainda não constitui matrícula confirmada.');
-    } catch (error) {
-      show('Não foi possível enviar o pedido neste momento. Tente novamente mais tarde ou contacte a escola presencialmente.', true);
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Enviar pedido';
-    }
-  });
-})();
+const supabase = window.supabase.createClient(
+ "https://zmogodizkowedvxfauht.supabase.co",
+ "sb_publishable_gguX9GO8rZTJdWbEBHrqlg_hwXrFPC3"
+);
+
+function showLogin(profile){
+ document.getElementById("loginForm").style.display="block";
+ document.getElementById("loginTitle").textContent="Acesso: "+profile;
+ document.getElementById("message").textContent="";
+}
+
+document.getElementById("loginForm").addEventListener("submit",async(e)=>{
+ e.preventDefault();
+ const message=document.getElementById("message");
+ message.textContent="A verificar os dados...";
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ const {data,error}=await supabase.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  message.textContent="Email ou palavra-passe incorrectos.";
+  return;
+ }
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("role")
+  .eq("id",data.user.id)
+  .single();
+
+ if(profileError || !profile){
+  await supabase.auth.signOut();
+  message.textContent="Não foi possível identificar o perfil.";
+  return;
+ }
+
+ if(profile.role==="admin"){
+  window.location.href="painel.html";
+ }else{
+  await supabase.auth.signOut();
+  message.textContent="A área deste perfil ainda está em preparação.";
+ }
+});
 </script>
-<script src="./app.js" defer></script>
 </body>
 </html>
